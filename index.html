@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>Page Title</title>
+	</head>
+	<body>
+	
+	</body>
+</html>
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LBB Tech Share Market Academy</title>
+<style>
+:root{
+--bg:#0f172a;
+--card:#1e293b;
+--accent:#00e5ff;
+--success:#22c55e;
+--danger:#ef4444;
+--text:#ffffff;
+--ref:#facc15;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial, Helvetica, sans-serif;user-select:none;}
+body{background:var(--bg);color:var(--text);}
+.container{display:none;max-width:1100px;margin:auto;padding:20px;}
+.card{background:var(--card);padding:22px;border-radius:16px;margin-top:20px;}
+h2{color:var(--accent);margin-bottom:15px;}
+button{padding:10px 18px;border:none;border-radius:8px;cursor:pointer;margin-top:10px;}
+.btn{background:var(--accent);color:black;}
+.btn-success{background:var(--success);}
+.btn-danger{background:var(--danger);}
+input, select{width:100%;padding:12px;margin-top:10px;border-radius:8px;border:none;}
+.badge{padding:6px 12px;border-radius:8px;font-size:12px;}
+.pending{background:orange;}
+.active{background:var(--success);}
+.course-title{text-align:center;font-size:30px;margin:30px 0;color:#00e5ff;}
+.lesson{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-bottom:35px;background:#0b1220;padding:25px;border-radius:18px;align-items:center;}
+.lesson img{width:100%;border-radius:16px;box-shadow:0 15px 40px rgba(0,0,0,0.6);pointer-events:none;}
+.lesson h3{color:#38bdf8;margin-bottom:12px;}
+.lesson p{line-height:1.95;font-size:15.5px;opacity:0.95;margin-bottom:12px;}
+@media(max-width:768px){.lesson{grid-template-columns:1fr;}}
+
+/* SPLASH */
+#splash{position:fixed;width:100%;height:100%;background:black;display:flex;flex-direction:column;justify-content:center;align-items:center;z-index:999;}
+.loader{width:220px;height:5px;background:#222;margin-top:20px;}
+.fill{height:100%;width:0;background:var(--accent);animation:load 5s linear forwards;}
+@keyframes load{to{width:100%}}
+.ref-card{background:#111827;padding:15px;margin-top:15px;border-radius:12px;}
+.ref-title{color:var(--ref);font-weight:bold;margin-bottom:10px;}
+</style>
+</head>
+<body>
+
+<!-- SPLASH -->
+<div id="splash">
+<h1 style="color:#00e5ff">LBB TECH</h1>
+<p>Loading Secure Learning Platform...</p>
+<div class="loader"><div class="fill"></div></div>
+</div>
+
+<!-- LOGIN -->
+<div id="login" class="container">
+<div class="card">
+<h2>Login</h2>
+<input id="loginUser" placeholder="नाम वा मोबाइल नम्बर">
+<input id="loginPass" type="password" placeholder="पासवर्ड">
+<button class="btn" onclick="login()">Login</button>
+<p style="color:#38bdf8;cursor:pointer;margin-top:10px" onclick="show('register')">नयाँ खाता खोल्नुहोस्</p>
+</div>
+</div>
+
+<!-- REGISTER -->
+<div id="register" class="container">
+<div class="card">
+<h2>Register</h2>
+<input id="regName" placeholder="पूरा नाम">
+<input id="regPhone" placeholder="मोबाइल नम्बर">
+<input id="regPass" type="password" placeholder="पासवर्ड">
+<select id="regPkg">
+<option value="Share Market Course - 300">Share Market Course - रु ३००</option>
+</select>
+<input id="refCode" placeholder="Reference Code (optional)">
+<button class="btn-success" onclick="goPayment()">Payment गर्न जानुहोस्</button>
+<button class="btn" onclick="show('login')">फिर्ता</button>
+</div>
+</div>
+
+<!-- PAYMENT -->
+<div id="payment" class="container">
+<div class="card">
+<h2>Payment</h2>
+<p>eSewa नम्बर: <b>9768837050</b></p>
+<p>Amount: <b>रु ३००</b></p>
+<input id="txn" placeholder="Transaction ID">
+<button class="btn-success" onclick="completeRegister()">Payment Submit</button>
+</div>
+</div>
+
+<!-- ADMIN -->
+<div id="admin" class="container">
+<div class="card">
+<h2>Admin Dashboard</h2>
+<p>Total Users: <b id="totalUsers"></b></p>
+<p>Total Revenue: रु <b id="totalRevenue"></b></p>
+<div id="adminList"></div>
+<button class="btn-danger" onclick="logout()">Logout</button>
+</div>
+</div>
+
+<!-- USER -->
+<div id="user" class="container">
+<div class="card">
+<h2 id="welcomeUser"></h2>
+<p>Status: <span id="statusUser" class="badge pending">Pending</span></p>
+
+<div id="refSection" class="ref-card">
+<p class="ref-title">Earn with Referral</p>
+<p>Direct (Level 1) : 25%</p>
+<p>Indirect (Level 2 & 3) : 10%</p>
+<button class="btn" onclick="copyLink()">Tap to Copy Invite Link</button>
+<p id="refLink" style="word-break:break-word;color:#00e5ff;margin-top:8px;"></p>
+<p>Your Earnings: रु <span id="earnings">0</span></p>
+</div>
+
+<div id="courseSection" style="display:none">
+<h2 class="course-title">📘 Share Market Complete Course</h2>
+
+<!-- MODULE 1 -->
+<div class="lesson">
+<img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3">
+<div>
+<h3>Module 1: शेयर बजार भनेको के हो?</h3>
+<p>शेयर बजार भनेको कम्पनीको स्वामित्व साना भागमा बाँडेर सर्वसाधारणलाई बेच्ने प्रणाली हो। जब तपाईं शेयर किन्नुहुन्छ, तपाईं त्यो कम्पनीको सानो मालिक बन्नुहुन्छ।</p>
+<p>मानौँ ABC Bank का १ करोड शेयर छन्। यदि तपाईंले 100 शेयर किन्नुभयो भने, तपाईं ABC Bank को 100/1,00,00,000 हिस्सा मालिक हुनुभयो।</p>
+</div>
+</div>
+
+<!-- MODULE 2 -->
+<div class="lesson">
+<img src="https://images.unsplash.com/photo-1559526324-593bc073d938">
+<div>
+<h3>Module 2: नेपालमा शेयर बजार कसरी चल्छ?</h3>
+<p>
+नेपालमा शेयर बजार NEPSE मार्फत चल्छ।
+यहाँ Bank, Finance, Hydropower, Insurance,
+Manufacturing sector का शेयर किनबेच हुन्छन्।
+</p>
+<p>
+Broker बिना शेयर किन्न सकिँदैन।
+Broker account खोल्ने,
+TMS access लिने,
+order place गर्ने,
+share demat मा आउने यही process हो।
+</p>
+</div>
+</div>
+
+<!-- MODULE 3 -->
+<div class="lesson">
+<img src="https://images.unsplash.com/photo-1553729459-efe14ef6055d">
+<div>
+<h3>Module 3: IPO – पहिलो अवसर</h3>
+<p>
+IPO भनेको कम्पनीले पहिलो पटक
+जनतालाई शेयर बेच्नु हो। IPO मा price fixed हुन्छ,
+त्यसैले loss को risk कम हुन्छ।
+</p>
+<p>
+तर सबै IPO राम्रो हुँदैन।
+Sector, project, promoter holding,
+financial report हेर्नु अनिवार्य हुन्छ।
+</p>
+</div>
+</div>
+
+<!-- MODULE 4 -->
+<div class="lesson">
+<img src="https://images.unsplash.com/photo-1633158829799-56f4a15a61d8">
+<div>
+<h3>Module 4: Secondary Market (Real Trading)</h3>
+<p>
+IPO पछि शेयर secondary market मा आउँछ।
+Demand र supply ले price निर्धारण गर्छ।
+यहाँ profit पनि ठूलो हुन्छ,
+risk पनि।
+</p>
+<p>
+Market calculator होइन,
+मानिसको psychology हो।
+</p>
+</div>
+</div>
+
+<!-- MODULE 5 -->
+<div class="lesson">
+<img src="https://images.unsplash.com/photo-1553729459-efe14ef6055d">
+<div>
+<h3>Module 5: Fundamental Analysis</h3>
+<p>
+EPS = Company profit ÷ total shares।
+EPS high हुनु राम्रो संकेत हो,
+तर मात्र EPS हेरेर निर्णय गर्नु गल्ती हो।
+</p>
+<p>
+P/E ratio ले expectation देखाउँछ।
+High P/E = future expectation high।
+</p>
+</div>
+</div>
+
+<!-- MODULE 6 -->
+<div class="lesson">
+<img src="https://images.unsplash.com/photo-1535320903710-d993d3d77d29">
+<div>
+<h3>Module 6: Technical Analysis</h3>
+<p>
+Chart भनेको price history को picture हो।
+Support = तल रोकिने ठाउँ,
+Resistance = माथि रोकिने ठाउँ।
+Volume real movement पुष्टि गर्छ।
+</p>
+</div>
+</div>
+
+
+
+<!-- MODULE 7: Risk Management -->
+<div class="lesson">
+<img src="https://images.unsplash.com/photo-1581090700227-1e37b190418e" alt="Risk Management">
+<div>
+<h3>Module 7: Risk Management</h3>
+<p>
+Market मा सबैभन्दा ठूलो चुनौती risk management हो। धेरै beginner आफ्नो capital सबै एकै शेयरमा लगानी गर्छन् र त्यसैले ठूलो नुकसान भोग्छन्। यहाँ हामी step-by-step strategy सिक्नेछौं: diversify portfolio, set stop-loss, never invest all capital in one share। उदाहरण: Ram सँग 5 लाख छ, उसले सबै पैसा एउटै share मा लगायो, share 30% down भयो → psychological breakdown। सही approach = 20% max per share, stop-loss set गर्नु, patience राख्नु। 
+</p>
+</div>
+</div>
+
+<!-- MODULE 8: Psychology -->
+<div class="lesson">
+<img src="https://images.unsplash.com/photo-1518186285589-2f7649de83e0" alt="Psychology">
+<div>
+<h3>Module 8: Psychology</h3>
+<p>
+Share market डर र लोभले चल्छ। Fear → sell when prices drop, Greed → buy when prices increase। Successful investor भनेको prediction होइन, risk manage गर्ने व्यक्ति हो। उदाहरण: Seed रोप्दा आज फल आउँदैन, हेरचाह आवश्यक हुन्छ। Market पनि त्यस्तै, patience र discipline राख्ने investor नै सफल हुन्छ। Emotional control सबैभन्दा महत्वपूर्ण छ।
+</p>
+</div>
+</div>
+
+<!-- MODULE 9: Long Term Wealth -->
+<div class="lesson">
+<img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee" alt="Long Term Wealth">
+<div>
+<h3>Module 9: Long Term Wealth</h3>
+<p>
+Share market shortcut होइन। Financial freedom पाउनका लागि discipline, time, learning जरूरी छ। उदाहरण: 1 लाख invest गरेर 10 वर्ष consistent investment र learning → 10–15 लाख। Over-night rich myth हो। Consistency र patience ले मात्र wealth बनाउँछ। 
+</p>
+</div>
+</div>
+
+
+<button class="btn-danger" onclick="logout()">Logout</button>
+</div>
+</div>
+
+<script>
+document.addEventListener("contextmenu", e=>e.preventDefault());
+
+let db = JSON.parse(localStorage.getItem("lbbFinal")) || {users:[], revenue:0, referralEarnings:{}};
+let tempUser=null;
+let currentUser=null;
+
+function save(){localStorage.setItem("lbbFinal",JSON.stringify(db));}
+setTimeout(()=>{document.getElementById("splash").style.display="none"; show("login");},5000);
+
+function show(id){document.querySelectorAll(".container").forEach(c=>c.style.display="none");document.getElementById(id).style.display="block";}
+
+function goPayment(){
+if(!regName.value||!regPhone.value||!regPass.value){alert("सबै field भर्नुहोस्"); return;}
+if(db.users.some(u=>u.phone===regPhone.value)){alert("यो नम्बर पहिले नै दर्ता छ"); return;}
+tempUser={name:regName.value, phone:regPhone.value, pass:regPass.value, status:"Pending", pkg:regPkg.value, txn:"", referral:"", referredBy: refCode.value.trim() || null};
+show("payment");
+}
+
+function completeRegister(){
+if(!txn.value){alert("Transaction ID आवश्यक छ"); return;}
+db.users.push(tempUser);
+save();
+alert("Payment submitted. Admin approval पर्खनुहोस्।");
+show("login");
+}
+
+function login(){
+let u=loginUser.value; let p=loginPass.value;
+if(u==="@lbbtechinfo2064" && p==="9864719145lbb"){loadAdmin(); return show("admin");}
+
+let user=db.users.find(x=>(x.name===u||x.phone===u)&&x.pass===p);
+if(!user) return alert("गलत विवरण");
+currentUser=user;
+welcomeUser.innerText="नमस्ते "+user.name;
+statusUser.innerText=user.status;
+statusUser.className="badge "+(user.status==="Active"?"active":"pending");
+if(user.status==="Active"){courseSection.style.display="block"; showRefLink(); calculateEarnings(user);}
+show("user");
+}
+
+function loadAdmin(){
+totalUsers.innerText=db.users.length;
+totalRevenue.innerText=db.revenue;
+adminList.innerHTML="";
+db.users.forEach(u=>{
+let d=document.createElement("div");
+d.className="card";
+d.innerHTML=`
+<b>${u.name}</b> (${u.phone})<br>
+Txn: ${u.txn}<br>
+Package: ${u.pkg}<br>
+Status: ${u.status}<br>
+<button class="btn-success" onclick="approve('${u.phone}')">Approve</button>
+<button class="btn-danger" onclick="removeUser('${u.phone}')">Delete</button>
+`;
+adminList.appendChild(d);
+});
+}
+
+function approve(phone){
+let u=db.users.find(x=>x.phone===phone);
+if(u.status==="Pending"){u.status="Active";
+if(u.pkg.includes("200")){db.revenue+=200;}
+else if(u.pkg.includes("300")){db.revenue+=300;}
+else{db.revenue+=999;}
+save(); loadAdmin();}
+}
+
+function removeUser(phone){db.users=db.users.filter(x=>x.phone!==phone); save(); loadAdmin();}
+function logout(){location.reload();}
+
+/* REFERRAL SYSTEM */
+function showRefLink(){
+let link=`https://lbbtech.com/register?ref=${currentUser.phone}`;
+refLink.innerText=link;
+}
+
+function copyLink(){navigator.clipboard.writeText(refLink.innerText); alert("Invite Link Copied!");}
+
+function calculateEarnings(user){
+let total = 0;
+// Level 1
+db.users.forEach(u=>{if(u.referredBy===user.phone) total += 0.25*300;
+// Level 2
+let l2=db.users.find(x=>x.referredBy===u.phone);
+if(l2) total += 0.10*300;
+// Level 3
+let l3=db.users.find(x=>x.referredBy===l2?.phone);
+if(l3) total += 0.10*300;
+});
+user.earnings = total;
+earnings.innerText = total;
+}
+</script>
+</body>
+</html>
